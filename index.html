@@ -1,0 +1,172 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mi Estudio</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7C5D8"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=add,auto_awesome,brush,calculate,calendar_month,chat,check_circle,chevron_left,chevron_right,close,content_cut,diamond,directions_bus,eco,edit,event,favorite,help,home,insights,local_florist,palette,payments,restaurant,savings,school,science,settings,shopping_bag,shopping_cart,spa,star,swap_horiz,water_drop&display=block" rel="stylesheet">
+<style>
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;vertical-align:-4px;white-space:nowrap;overflow:hidden;max-width:1.2em}.ms.f{font-variation-settings:"FILL" 1}a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#fff}
+
+*{box-sizing:border-box;margin:0}body{background:#efe9e5;color:#4a3b45;font:500 15px Quicksand,system-ui,sans-serif;color-scheme:light}
+.app{max-width:480px;margin:auto;min-height:100vh;background:#FAF8F6;padding:16px 16px calc(100px + env(safe-area-inset-bottom));box-shadow:0 0 30px #0001}
+h1{font-size:24px;margin-bottom:12px}h2{font-size:17px;margin:20px 0 8px}
+.card{background:#fff;border-radius:22px;padding:14px;margin-bottom:10px;box-shadow:0 3px 14px #7e57c212}
+.p{background:#F7C5D8;color:#8c2f56}.l{background:#D8C8F8;color:#4d2d8f}.c{background:#BCE3FA;color:#1d5c8c}.y{background:#FFF0B3;color:#765800}
+.row{display:flex;gap:8px;align-items:center}.row>.g{flex:1;min-width:0}.wrap{flex-wrap:wrap}
+button,.btn{border:0;border-radius:16px;padding:10px 14px;font:700 14px Quicksand,system-ui;background:#f1ebee;color:inherit;cursor:pointer;min-height:42px;transition:transform .15s}
+button:active{transform:scale(.95)}button.p{background:#F7C5D8}button.l{background:#D8C8F8}button.c{background:#BCE3FA}button.y{background:#FFF0B3}
+input,select,textarea{width:100%;padding:11px;border:2px solid #eee4e9;border-radius:14px;font:inherit;background:#fff;color:inherit}
+label{display:block;font-weight:700;margin-bottom:10px}small{opacity:.75}
+.bar{height:12px;background:#eaf5fd;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#3B8AC4;transition:width .8s}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#fff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #0001}
+nav button{flex:1;background:none;font-size:12px}nav button.on{background:#F7C5D8}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(84px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#D86C96;color:#fff;font-size:30px}
+.veil{position:fixed;inset:0;background:#4a3b4566;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#FAF8F6;border-radius:28px 28px 0 0;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.grid button{padding:4px 0}.dot{display:inline-block;width:7px;height:7px;border-radius:9px;margin:1px}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.feed>*{aspect-ratio:1;width:100%;object-fit:cover;border-radius:14px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9;white-space:nowrap;animation:pop .4s}
+@keyframes pop{from{opacity:0;scale:.6}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="root"></div>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const h=htm.bind(React.createElement),{useState,useEffect}=React;
+const Ic=(n,f)=>h`<span className=${'ms'+(f?' f':'')} aria-hidden="true">${n}</span>`;
+const Stars=n=>h`<span role="img" aria-label=${(n||0)+' estrellas'} style=${{color:'#D4A017'}}>${Array.from({length:n||0},(_,i)=>h`<span key=${i}>${Ic('star',1)}</span>`)}</span>`;
+const ICONOS=['brush','auto_awesome','spa','palette','content_cut','water_drop','diamond','local_florist','shopping_bag','science','payments','restaurant','directions_bus','school','savings','home'];
+const DEF={'Uñas':'brush','Pestañas':'visibility','Otros ingresos':'payments','Insumos/Materiales':'science','Acrílicos':'palette','Esmaltes':'water_drop','Comida':'restaurant','Transporte':'directions_bus','Cursos':'school','Saldo inicial':'eco','Transferencia':'swap_horiz'};
+DEF['Pestañas']='auto_awesome';
+const catIcon=(n,c)=>{const i=c?.icono;return i&&/^[a-z_]+$/.test(i)?Ic(i):DEF[n]?Ic(DEF[n]):i||Ic('payments')};
+const wa=c=>{let t=String(c.tel||'').replace(/\D/g,'');if(t.length==8)t='503'+t;return 'https://wa.me/'+t+'?text='+encodeURIComponent('Hola '+c.cliente+', te confirmo tu cita de '+c.servicio+' el '+fecha(c.fecha)+' a las '+c.hora+'. ¿Me confirmas? 🌸')};
+const gcal=c=>{const ini=new Date(c.fecha+'T'+(c.hora||'09:00')),f=x=>iso(x).replaceAll('-','')+'T'+x.toTimeString().slice(0,8).replaceAll(':','');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Cita: '+c.cliente+', '+c.servicio)+'&dates='+f(ini)+'/'+f(new Date(+ini+36e5))};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const iso=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const $=n=>new Intl.NumberFormat('es-SV',{style:'currency',currency:'USD'}).format(n||0);
+const num=v=>Math.max(0,parseFloat(String(v).replace(',','.'))||0);
+const sum=(a,f=x=>x.monto)=>a.reduce((s,x)=>s+f(x),0);
+const fecha=s=>new Date(s+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short'});
+
+const db=new Promise((ok,no)=>{const r=indexedDB.open('miEstudio',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=async v=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction('kv',v?'readwrite':'readonly'),s=t.objectStore('kv'),r=v?s.put(v,'data'):s.get('data');t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})};
+
+function seed(){const hoy=iso(),man=iso(new Date(Date.now()+864e5)),x={demo:true},hecha=id();return{
+ movs:[{id:id(),...x,tipo:'in',bolsillo:'Negocio',monto:35,cat:'Uñas',fecha:hoy,nota:'Acrílicas'},{id:id(),...x,tipo:'out',bolsillo:'Negocio',monto:12,cat:'Esmaltes',fecha:hoy,nota:''},{id:id(),...x,citaId:hecha,tipo:'in',bolsillo:'Negocio',monto:28,cat:'Uñas',fecha:hoy,nota:'Sofía, Diseño floral'}],
+ metas:[{id:id(),...x,nombre:'Torno profesional',meta:120}],
+ citas:[{id:id(),...x,cliente:'María',fecha:hoy,hora:'15:00',linea:'Uñas',servicio:'Soft gel',precio:25},{id:id(),...x,cliente:'Andrea',fecha:man,hora:'10:00',linea:'Pestañas',servicio:'Set clásico',precio:30},{id:hecha,...x,cliente:'Sofía',fecha:hoy,hora:'09:00',linea:'Uñas',servicio:'Diseño floral',precio:25,done:true,cobrado:28,foto:'',stars:5,fav:true,nota:'Tono nude con flores blancas'}],
+ cats:[['Uñas','brush','in'],['Pestañas','auto_awesome','in'],['Otros ingresos','payments','in'],['Insumos/Materiales','science','out'],['Acrílicos','palette','out'],['Esmaltes','water_drop','out'],['Comida','restaurant','out'],['Transporte','directions_bus','out'],['Cursos','school','out']].map(([nombre,icono,tipo])=>({id:id(),nombre,icono,tipo})),
+ calc:[{id:id(),...x,nombre:'Lima',precio:'1.50',cant:'4'}],lista:[]}}
+
+const compress=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1000/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.75))};i.onerror=no;i.src=u});
+
+function Form({title,fields,init,onSave,onDelete,close}){
+ const [v,set]=useState(init),[busy,setBusy]=useState(false),[del,setDel]=useState(false),up=(k,x)=>set(o=>({...o,[k]:x}));
+ return h`<div className="veil" onClick=${close}><div className="sheet" onClick=${e=>e.stopPropagation()}><h1>${title}</h1>
+ ${fields(v).map(([k,l,t='text',o])=>t=='stars'?h`<div key=${k} className="row" style=${{marginBottom:10}}>${[1,2,3,4,5].map(n=>h`<button key=${n} aria-label=${n+' estrellas'} className=${n<=v[k]?'y':''} onClick=${()=>up(k,n)}>${Ic('star',n<=v[k])}</button>`)}</div>`
+ :t=='icon'?h`<div key=${k} className="row wrap" style=${{marginBottom:10}}>${ICONOS.map(n=>h`<button key=${n} aria-label=${n} className=${v[k]==n?'y':''} onClick=${()=>up(k,n)}>${Ic(n)}</button>`)}</div>`
+ :t=='check'?h`<button key=${k} className=${v[k]?'y':''} style=${{marginBottom:10}} onClick=${()=>up(k,!v[k])}>${Ic('favorite',v[k])} ${l}</button>`
+ :h`<label key=${k}>${l}${t=='select'?h`<select value=${v[k]} onChange=${e=>up(k,e.target.value)}>${o.map(x=>{const [a,b]=[].concat(x);return h`<option key=${a} value=${a}>${b||a}</option>`})}</select>`
+ :t=='photo'?h`<input type="file" accept="image/*" onChange=${async e=>{const f=e.target.files[0];if(!f)return;setBusy(true);try{up(k,await compress(f))}catch{alert('No pude leer esa foto. Prueba con otra.')}setBusy(false)}}/>${busy&&h`<p role="status">Procesando imagen…</p>`}${v[k]&&h`<img src=${v[k]} alt="Resultado" style=${{width:120,borderRadius:14,marginTop:8}}/>`}`
+ :h`<input type=${t=='money'?'text':t} inputMode=${t=='money'?'decimal':undefined} value=${v[k]??''} onChange=${e=>up(k,e.target.value)}/>`}</label>`)}
+ <div className="row">${onDelete&&h`<button className="l" onClick=${()=>del?(onDelete(),close()):setDel(true)}>${del?'Confirmar borrado':'Borrar'}</button>`}<span className="g"/><button onClick=${close}>Cancelar</button><button className="p" disabled=${busy} onClick=${()=>{const bad=fields(v).find(([k,,t,])=>(t=='money'&&!num(v[k]))||((!t||t=='date')&&k!='nota'&&!String(v[k]??'').trim()));if(bad)return alert('Completa: '+bad[1]);onSave(v);close()}}>${busy?'Procesando…':'Guardar'}</button></div></div></div>`}
+
+function Welcome({onStart}){
+ const [n,setN]=useState(''),[m,setM]=useState(''),[b,setB]=useState('Negocio'),[ej,setEj]=useState(false);
+ return h`<div className="app"><h1 style=${{marginTop:30}}>¡Te damos la bienvenida!</h1><p style=${{marginBottom:16}}>Cuéntanos un poquito para preparar tu estudio. No necesitas correo ni contraseña.</p>
+ <label>¿Cómo quieres que te llame?<input maxLength="30" value=${n} onChange=${e=>setN(e.target.value)}/></label>
+ <label>¿Con cuánto dinero empiezas? (opcional)<input inputMode="decimal" placeholder="0.00" value=${m} onChange=${e=>setM(e.target.value)}/></label>
+ <label>¿En qué bolsillo está?<select value=${b} onChange=${e=>setB(e.target.value)}><option>Negocio</option><option>Personal</option></select></label>
+ <label className="row"><input type="checkbox" style=${{width:22,height:22}} checked=${ej} onChange=${e=>setEj(e.target.checked)}/>Incluir datos de ejemplo para explorar</label>
+ <button className="p" style=${{width:'100%'}} onClick=${()=>n.trim()?onStart(n.trim(),num(m),b,ej):alert('Escribe tu nombre o apodo')}>Comenzar</button></div>`}
+
+const AYUDA=[['¿Cómo instalo la app?','En Android toca "Instalar en este teléfono" o, en el menú de Chrome, "Instalar app". En iPhone abre el enlace en Safari, toca Compartir y "Agregar a inicio". En iPhone, exporta antes un respaldo e impórtalo en la app instalada.'],
+['¿Cómo confirmo una cita por WhatsApp?','Agrega el teléfono de la clienta en la cita y toca WhatsApp. El mensaje ya va escrito; tú decides si enviarlo.'],
+['¿Cómo recibo un recordatorio?','En la cita toca "Recordarme" y guarda el evento en Google Calendar, con la notificación que prefieras. Si cambias la cita, actualiza también el calendario.'],
+['¿Cómo registro dinero?','Toca el botón + y elige Ingreso o Gasto, el monto, el bolsillo y la categoría.'],
+['¿Qué son los bolsillos?','Negocio es el dinero de tu trabajo y Personal es el tuyo. Usa "Transferir mi sueldo" para pasar de uno a otro.'],
+['¿Cómo ahorro para una meta?','En Inicio toca "+ Meta" y luego "Abonar". El dinero apartado sigue contando en la vista Todo.'],
+['¿Cómo completo una cita?','En Agenda toca "Marcar como Realizada". El cobro se registra solo en Negocio.'],
+['¿Cómo uso el Taller?','Calcula tus materiales, guárdalos como lista de compras, márcalos en la tienda y regístralos como gasto.'],
+['¿Cómo cuido mis datos?','Todo se guarda solo en este teléfono. Exporta un respaldo seguido desde Ajustes y guárdalo fuera del teléfono. Si borras los datos de la app sin respaldo, no se pueden recuperar.']];
+
+let aviso=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;dispatchEvent(new Event('instalable'))});
+addEventListener('appinstalled',()=>{aviso=null;dispatchEvent(new Event('instalable'))});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+function Instalar(){const [e,setE]=useState(aviso);useEffect(()=>{const f=()=>setE(aviso);addEventListener('instalable',f);f();return()=>removeEventListener('instalable',f)},[]);
+ return e&&h`<button className="p" style=${{width:'100%',marginBottom:10}} onClick=${async()=>{e.prompt();await e.userChoice;aviso=null;setE(null)}}>Instalar en este teléfono</button>`}
+
+function App(){
+ const [d,setD]=useState(null),[err,setErr]=useState(''),[tab,setTab]=useState(0),[bol,setBol]=useState('Todo'),[form,setForm]=useState(null),[toast,setToast]=useState(''),[dia,setDia]=useState(iso()),[mes,setMes]=useState(iso().slice(0,7)),[fc,setFc]=useState(''),[ff,setFf]=useState(''),[conf,setConf]=useState(false),[ver,setVer]=useState(null);
+ useEffect(()=>{idb().then(x=>setD(x||seed())).catch(()=>setErr('No se pudo abrir el almacenamiento. Abre la app fuera del modo privado.'))},[]);
+ useEffect(()=>{d&&idb(d).catch(()=>say('No se pudo guardar. Revisa el espacio.'))},[d]);
+ const say=m=>{setToast(m);setTimeout(()=>setToast(''),2500)};
+ if(!d)return h`<p className="app">${err||'Abriendo tu estudio…'}</p>`;
+ if(!d.perfil)return h`<${Welcome} onStart=${(nombre,monto,bolsillo,ej)=>setD(s=>{const demo=s.movs.some(x=>x.demo)||s.citas.some(x=>x.demo);let o={...s,perfil:{nombre}};if(demo&&!ej)['movs','metas','citas','calc','lista'].forEach(k=>o[k]=o[k].filter(x=>!x.demo));if(monto)o.movs=[...o.movs,{id:id(),tipo:'ini',bolsillo,monto,cat:'Saldo inicial',fecha:iso(),nota:''}];return o})}/>`;
+ const put=(k,x)=>setD(s=>({...s,[k]:s[k].some(y=>y.id==x.id)?s[k].map(y=>y.id==x.id?x:y):[...s[k],x]}));
+ const rm=(k,i)=>setD(s=>({...s,[k]:s[k].filter(y=>y.id!=i)}));
+ const saldo=b=>sum(d.movs,m=>b=='Todo'?(m.tipo=='out'?-m.monto:m.tipo=='tr'?0:m.monto):(m.bolsillo==b?(m.tipo=='in'||m.tipo=='ini'?m.monto:-m.monto):m.destino==b?m.monto:0));
+ const cats=t=>d.cats.filter(c=>c.tipo==t).map(c=>[c.nombre,c.nombre]);
+ const icon=n=>catIcon(n,d.cats.find(c=>c.nombre==n));
+
+ const respaldar=()=>{const x={...d,ultimoRespaldo:iso()},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(x)],{type:'application/json'}));a.download='respaldo-mi-estudio-'+x.ultimoRespaldo+'.json';a.click();setD(x)};
+ const manana=iso(new Date(Date.now()+864e5)),prox=d.citas.filter(c=>!c.done&&(c.fecha==iso()||c.fecha==manana)).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+ const falta=(d.movs.some(x=>!x.demo)||d.citas.some(x=>!x.demo))&&(!d.ultimoRespaldo||Date.now()-new Date(d.ultimoRespaldo+'T12:00')>=7*864e5);
+ const movForm=m=>setForm({title:m?'Editar movimiento':'Registro rápido',init:m||{tipo:'in',bolsillo:bol=='Personal'?bol:'Negocio',monto:'',cat:cats('in')[0]?.[0]||'Otros ingresos',fecha:iso(),nota:''},
+  fields:v=>[['tipo','Tipo','select',m?.citaId?[['in','Ingreso']]:[['in','Ingreso'],['out','Gasto']]],['monto','Monto','money'],['bolsillo','Bolsillo','select',['Negocio','Personal']],['cat','Categoría','select',[...new Set([v.cat,...cats(v.tipo).map(c=>c[0])])].filter(n=>!cats(v.tipo=='in'?'out':'in').some(c=>c[0]==n))],['fecha','Fecha','date'],['nota','Nota']],
+  onSave:v=>{const ok=cats(v.tipo).map(c=>c[0]),monto=num(v.monto);put('movs',{...v,id:v.id||id(),monto,cat:ok.includes(v.cat)||v.id&&v.tipo==m.tipo?v.cat:ok[0]||'Otros'});if(v.citaId)setD(s=>({...s,citas:s.citas.map(c=>c.id==v.citaId?{...c,cobrado:monto,fecha:v.fecha}:c)}));say('Guardado')},onDelete:m&&(()=>setD(s=>({...s,movs:s.movs.filter(x=>x.id!=m.id),citas:s.citas.map(c=>c.id==m.citaId?{...c,done:false}:c)})))});
+ const transfer=meta=>setForm({title:meta?'Abonar a '+meta.nombre:'Transferir mi sueldo',init:{monto:'',destino:meta?meta.id:'Personal',origen:'Negocio'},
+  fields:()=>[['monto','Monto','money'],['origen','Desde','select',meta?['Negocio','Personal']:['Negocio']],...(meta?[]:[['destino','Hacia','select',['Personal',...d.metas.map(x=>[x.id,'Meta: '+x.nombre])]]])],
+  onSave:v=>{if(num(v.monto)>saldo(v.origen))return say('Ese bolsillo no tiene suficiente saldo');put('movs',{id:id(),tipo:'tr',bolsillo:v.origen,destino:v.destino,monto:num(v.monto),cat:'Transferencia',fecha:iso(),nota:''});say('🎉 ¡Dinero movido!')}});
+ const metaForm=m=>setForm({title:'Meta de ahorro',init:m||{nombre:'',meta:''},fields:()=>[['nombre','Nombre'],['meta','Monto objetivo','money']],onSave:v=>put('metas',{...v,id:v.id||id(),meta:num(v.meta)}),onDelete:m&&(()=>setD(s=>({...s,metas:s.metas.filter(x=>x.id!=m.id),movs:s.movs.filter(x=>x.destino!=m.id)})))});
+ const catForm=c=>setForm({title:'Categoría',init:c||{nombre:'',icono:'spa',tipo:'out'},fields:()=>[['nombre','Nombre'],['icono','Icono','icon'],...(c?[]:[['tipo','Tipo','select',[['in','Ingreso'],['out','Gasto']]]])],
+  onSave:v=>{if(d.cats.some(x=>x.id!=v.id&&x.nombre==v.nombre))return say('Ya existe esa categoría');setD(s=>({...s,cats:c?s.cats.map(x=>x.id==c.id?v:x):[...s.cats,{...v,id:id()}],movs:c?s.movs.map(m=>m.cat==c.nombre?{...m,cat:v.nombre}:m):s.movs}))},onDelete:c&&!['Uñas','Pestañas','Insumos/Materiales'].includes(c.nombre)&&(()=>rm('cats',c.id))});
+ const citaForm=c=>setForm({title:c?'Editar cita':'Agendar cita',init:c||{cliente:'',tel:'',fecha:dia,hora:'10:00',linea:'Uñas',servicio:'',precio:''},fields:()=>[['cliente','Clienta'],['tel','Teléfono (opcional)','tel'],['fecha','Fecha','date'],['hora','Hora','time'],['linea','Línea','select',['Uñas','Pestañas']],['servicio','Servicio'],['precio','Precio estimado','money']],
+  onSave:v=>{put('citas',{...v,id:v.id||id(),precio:num(v.precio)});setDia(v.fecha)},onDelete:c&&(()=>rm('citas',c.id))});
+ const done=c=>setForm({title:'¡Cita lista!',init:{cobrado:c.precio,foto:'',stars:5,fav:false,nota:'',fecha:iso()<c.fecha?iso():c.fecha},fields:()=>[['cobrado','Monto cobrado','money'],['fecha','Fecha del cobro','date'],['foto','Foto del resultado','photo'],['stars','Autoevaluación','stars'],['fav','Trabajo favorito','check'],['nota','Nota de bitácora']],
+  onSave:v=>{put('citas',{...c,...v,cobrado:num(v.cobrado),done:true});put('movs',{id:id(),citaId:c.id,demo:c.demo,tipo:'in',bolsillo:'Negocio',monto:num(v.cobrado),cat:c.linea,fecha:v.fecha,nota:c.cliente+', '+c.servicio});say('¡Excelente trabajo! 🎉')}});
+
+ const delMes=d.movs.filter(m=>m.fecha.startsWith(tab==3?mes:iso().slice(0,7))&&(tab==3||bol=='Todo'||m.bolsillo==bol));
+ const ing=sum(delMes.filter(m=>m.tipo=='in')),gas=sum(delMes.filter(m=>m.tipo=='out'));
+ const Stat=(t,n,c)=>h`<div className=${'card g '+c}><small>${t}</small><h2 style=${{margin:0}}>${$(n)}</h2></div>`;
+ let view;
+ if(tab==0){const hist=d.movs.filter(m=>(bol=='Todo'||m.bolsillo==bol||m.destino==bol)&&(!fc||m.cat==fc)&&(!ff||m.fecha==ff)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  view=h`<h1>Hola, ${d.perfil.nombre} 🌸</h1><${Instalar}/>${prox.length>0&&h`<div className="card y"><b>${Ic('event')} Próximas citas</b>${prox.map(c=>h`<p key=${c.id} onClick=${()=>{setDia(c.fecha);setTab(1)}}>${c.fecha==iso()?'Hoy':'Mañana'} ${c.hora}, ${c.cliente}</p>`)}</div>`}${falta&&h`<div className="card c row"><span className="g">Protege tus datos con un respaldo.</span><button onClick=${respaldar}>Respaldar</button></div>`}<div className="row card">${['Negocio','Personal','Todo'].map(b=>h`<button key=${b} className=${'g '+(bol==b?'p':'')} onClick=${()=>setBol(b)}>${b}</button>`)}</div>
+  <div className="row">${Stat('Ingresos del mes',ing,'p')}${Stat('Gastos del mes',gas,'l')}</div>${Stat('Disponible ahora',saldo(bol),'y')}<small>Ganancia neta del mes: ${$(ing-gas)}</small>
+  <p style=${{marginTop:8}}><button className="c" onClick=${()=>transfer()}>${Ic('swap_horiz')} Transferir mi sueldo</button></p>
+  <div className="row"><h2 className="g">Cajitas de ahorro</h2><button onClick=${()=>metaForm()}>+ Meta</button></div>
+  ${d.metas.map(m=>{const a=sum(d.movs.filter(x=>x.destino==m.id));return h`<div key=${m.id} className="card"><div className="row"><b className="g" onClick=${()=>metaForm(m)}>${m.nombre} ${Ic('edit')}</b><button className="c" onClick=${()=>transfer(m)}>Abonar</button></div><div className="bar"><i style=${{width:Math.min(100,a/m.meta*100)+'%'}}/></div><small>${$(a)} de ${$(m.meta)}${a>=m.meta?' 🎉 ¡Lo lograste!':''}</small></div>`})}
+  <h2>Categorías</h2><div className="row wrap">${d.cats.map(c=>h`<button key=${c.id} className=${c.tipo=='in'?'p':'l'} onClick=${()=>catForm(c)}>${catIcon(c.nombre,c)} ${c.nombre}</button>`)}<button onClick=${()=>catForm()}>+ Nueva</button></div>
+  <h2>Movimientos</h2><div className="row" style=${{marginBottom:8}}><select value=${fc} onChange=${e=>setFc(e.target.value)}><option value="">Todas</option>${d.cats.map(c=>h`<option key=${c.id}>${c.nombre}</option>`)}</select><input type="date" aria-label="Filtrar por fecha" value=${ff} onChange=${e=>setFf(e.target.value)}/></div>
+  ${hist.length?hist.slice(0,50).map(m=>h`<div key=${m.id} className="card row" onClick=${()=>m.tipo=='ini'?setForm({title:'Saldo inicial',init:m,fields:()=>[['monto','Monto','money']],onSave:v=>put('movs',{...v,monto:num(v.monto)}),onDelete:()=>rm('movs',m.id)}):m.tipo!='tr'?movForm(m):setForm({title:'Transferencia',init:m,fields:()=>[],onSave:()=>{},onDelete:()=>rm('movs',m.id)})}><span>${icon(m.cat)}</span><span className="g"><b>${m.cat}</b><br/><small>${fecha(m.fecha)}, ${m.bolsillo} ${m.nota}</small></span><b style=${{color:m.tipo=='in'||m.tipo=='ini'?'#b8466f':m.tipo=='out'?'#7E57C2':'#3B8AC4'}}>${m.tipo=='in'||m.tipo=='ini'?'+':m.tipo=='out'?'−':'⇄ '}${$(m.monto)}</b></div>`):h`<p>Nada por aquí. Toca + para registrar.</p>`}`}
+ if(tab==1){const [y,mo]=dia.split('-').map(Number),ini=(new Date(y,mo-1,1).getDay()+6)%7,n=new Date(y,mo,0).getDate(),go=k=>setDia(iso(new Date(y,mo-1+k,1,12))),hoy=d.citas.filter(c=>c.fecha==dia).sort((a,b)=>a.hora.localeCompare(b.hora));
+  view=h`<h1>Mi agenda</h1><div className="card"><div className="row"><button onClick=${()=>go(-1)}>${Ic('chevron_left')}</button><b className="g" style=${{textAlign:'center'}}>${new Date(y,mo-1).toLocaleDateString('es',{month:'long',year:'numeric'})}</b><button onClick=${()=>go(1)}>${Ic('chevron_right')}</button></div>
+  <div className="grid">${[...'LMMJVSD'].map((x,i)=>h`<small key=${'d'+i}>${x}</small>`)}${Array.from({length:ini},(_,i)=>h`<span key=${'v'+i}/>`)}${Array.from({length:n},(_,i)=>{const f=dia.slice(0,8)+String(i+1).padStart(2,'0');return h`<button key=${f} className=${f==dia?'p':''} onClick=${()=>setDia(f)}>${i+1}<div style=${{height:9}}>${[...new Set(d.citas.filter(c=>c.fecha==f).map(c=>c.linea))].map(l=>h`<span key=${l} className="dot" style=${{background:l=='Uñas'?'#D86C96':'#D4A017'}}/>`)}</div></button>`})}</div></div>
+  <div className="row"><h2 className="g">${fecha(dia)}</h2><button className="p" onClick=${()=>citaForm()}>+ Cita</button></div>
+  ${hoy.length?hoy.map(c=>h`<div key=${c.id} className=${'card '+(c.linea=='Uñas'?'p':'y')}><b>${c.hora} ${c.cliente}</b><br/><small>${c.linea}: ${c.servicio}, ${$(c.done?c.cobrado:c.precio)}</small><div className="row wrap" style=${{marginTop:8}}>${c.done?h`<b>${Ic('check_circle',1)} Realizada</b><span>${Stars(c.stars)} ${c.fav&&Ic('favorite',1)}</span>${c.foto&&h`<img src=${c.foto} alt="Resultado" style=${{width:36,height:36,objectFit:'cover',borderRadius:10}}/>`}`:h`<button onClick=${()=>done(c)}>Marcar como Realizada</button><button onClick=${()=>citaForm(c)}>Editar</button>${c.tel&&h`<a className="btn" target="_blank" rel="noopener" href=${wa(c)}>${Ic('chat')} WhatsApp</a>`}<a className="btn" target="_blank" rel="noopener" href=${gcal(c)}>${Ic('event')} Recordarme</a>`}</div></div>`):h`<p>Día libre. ¿Agendamos a alguien?</p>`}`}
+ if(tab==2){const tot=a=>sum(a,r=>num(r.precio)*num(r.cant)),cart=d.lista.filter(x=>x.ok),base=d.lista.length?cart:d.calc;
+  view=h`<h1>Taller</h1><h2>Calculadora de insumos</h2>${d.calc.map(r=>h`<div key=${r.id} className="row" style=${{marginBottom:6}}>${[['nombre','Material'],['precio','Precio'],['cant','Cant.']].map(([k,p],i)=>h`<input key=${k} style=${{flex:i?1:2,minWidth:0}} placeholder=${p} inputMode=${i?'decimal':'text'} value=${r[k]} onChange=${e=>put('calc',{...r,[k]:e.target.value})}/>`)}<button aria-label="Quitar" onClick=${()=>rm('calc',r.id)}>${Ic('close')}</button></div>`)}
+  <button onClick=${()=>put('calc',{id:id(),nombre:'',precio:'',cant:'1'})}>+ Material</button><div className="card l" style=${{marginTop:10}}>Total estimado: <b>${$(tot(d.calc))}</b></div>
+  <button className="c" onClick=${()=>{const l=d.calc.filter(r=>r.nombre);if(!l.length)return say('Agrega un material primero');setD(s=>({...s,lista:[...s.lista,...l.map(r=>({...r,id:id(),ok:false}))],calc:[]}));say('Lista guardada')}}>Guardar como Lista de Compras</button>
+  <h2>Lista de compras</h2>${d.lista.map(r=>h`<div key=${r.id} className="card row"><input type="checkbox" style=${{width:24,height:24}} checked=${r.ok} onChange=${()=>put('lista',{...r,ok:!r.ok})}/><span className="g">${r.nombre} × ${r.cant}</span><b>${$(tot([r]))}</b><button aria-label="Quitar" onClick=${()=>rm('lista',r.id)}>${Ic('close')}</button></div>`)}
+  ${d.lista.length?h`<p>En el carrito: <b>${$(tot(cart))}</b></p>`:h`<p><small>Sin lista guardada.</small></p>`}
+  <button className="l" onClick=${()=>{if(!tot(base))return say('Marca o agrega materiales primero');put('movs',{id:id(),tipo:'out',bolsillo:'Negocio',monto:tot(base),cat:'Insumos/Materiales',fecha:iso(),nota:base.map(x=>x.nombre).join(', ')});setD(s=>s.lista.length?{...s,lista:s.lista.filter(x=>!x.ok)}:{...s,calc:[]});say('Gasto registrado')}}>Registrar como Gasto (${$(tot(base))})</button>`}
+ if(tab==3){const trab=d.citas.filter(c=>c.done&&c.fecha.startsWith(mes)),top=[...trab].sort((a,b)=>b.fav-a.fav||b.stars-a.stars)[0],max=Math.max(ing,gas,1);
+  view=h`<h1>Mi mes</h1><input type="month" value=${mes} onChange=${e=>setMes(e.target.value||iso().slice(0,7))}/>
+  <div className="card" style=${{marginTop:10}}>${[['Ingresos',ing,'#D86C96'],['Gastos',gas,'#7E57C2']].map(([t,n,c])=>h`<div key=${t}>${t}: <b>${$(n)}</b><div className="bar"><i style=${{width:n/max*100+'%',background:c}}/></div></div>`)}</div>
+  <div className="row">${['Uñas','Pestañas'].map(l=>h`<${React.Fragment} key=${l}>${Stat(l,sum(delMes.filter(m=>m.tipo=='in'&&m.cat==l)),l=='Uñas'?'p':'y')}<//>`)}</div>
+  ${top&&h`<div className="card" style=${{border:'3px solid #FFF0B3'}}><h2 style=${{marginTop:0}}>${Ic('star',1)} Trabajo favorito del mes</h2>${top.foto&&h`<img src=${top.foto} alt="Trabajo favorito" style=${{width:'100%',borderRadius:18}}/>`}<p>${Stars(top.stars)} ${$(top.cobrado)}</p><small>${top.nota}</small></div>`}
+  <h2>Portafolio</h2><div className="feed">${trab.map(c=>c.foto?h`<img key=${c.id} src=${c.foto} alt=${c.servicio} onClick=${()=>setVer(c)}/>`:h`<button key=${c.id} className="y" onClick=${()=>setVer(c)}>${c.cliente}</button>`)}</div>${!trab.length&&h`<p>Completa una cita y tu trabajo aparecerá aquí.</p>`}`}
+ if(tab==4){view=h`<h1>Ajustes</h1><div className="card row"><span className="g">Te llamo <b>${d.perfil.nombre}</b></span><button onClick=${()=>setForm({title:'¿Cómo te llamo?',init:d.perfil,fields:()=>[['nombre','Nombre o apodo']],onSave:v=>setD(s=>({...s,perfil:{...v,nombre:v.nombre.trim()}}))})}>Cambiar</button></div><div className="card"><button className="c" onClick=${respaldar}>Exportar Respaldo</button><p><small>${d.ultimoRespaldo?'Último respaldo: '+fecha(d.ultimoRespaldo):'Aún no has hecho un respaldo.'}</small></p></div>
+  <label className="card">Importar Respaldo (reemplaza tus datos actuales)<input type="file" accept=".json,application/json" onChange=${async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!['movs','metas','citas','cats','calc','lista'].every(k=>Array.isArray(x[k])))throw 0;if(confirm('¿Reemplazar todo con este respaldo?')){setD(x);say('Datos restaurados')}}catch{say('Ese archivo no es un respaldo válido')}e.target.value=''}}/></label>
+  <button className="l" onClick=${()=>{if(!conf)return setConf(true);setD(s=>{const o={...s};['movs','metas','citas','calc','lista'].forEach(k=>o[k]=s[k].filter(x=>!x.demo));return o});setConf(false);say('Ejemplos eliminados')}}>${conf?'Toca otra vez para confirmar':'Limpiar datos de ejemplo'}</button>`}
+ if(tab==5)view=h`<h1>Ayuda</h1>${AYUDA.map(([q,a])=>h`<details key=${q} className="card"><summary><b>${q}</b></summary><p style=${{marginTop:8}}>${a}</p></details>`)}`;
+ return h`<div className="app"><div style=${{textAlign:'right'}}><button aria-label="Ayuda" onClick=${()=>setTab(5)}>${Ic('help')}</button> <button aria-label="Ajustes" onClick=${()=>setTab(4)}>${Ic('settings')}</button></div>${view}
+ ${tab<4&&h`<button className="fab" aria-label="Registro rápido" onClick=${()=>tab==1?citaForm():movForm()}>${Ic('add')}</button>`}
+ <nav>${[['home','Inicio'],['calendar_month','Agenda'],['calculate','Taller'],['insights','Mi Mes']].map(([i,t],k)=>h`<button key=${t} className=${tab==k?'on':''} onClick=${()=>setTab(k)}>${Ic(i,tab==k)}<br/>${t}</button>`)}</nav>
+ ${form&&h`<${Form} ...${form} close=${()=>setForm(null)}/>`}
+ ${ver&&h`<div className="veil" onClick=${()=>setVer(null)}><div className="sheet" onClick=${e=>e.stopPropagation()}>${ver.foto&&h`<img src=${ver.foto} alt="" style=${{width:'100%',borderRadius:18}}/>`}<h2>${ver.cliente}: ${$(ver.cobrado)}</h2><p>${Stars(ver.stars)}</p><p>${ver.nota}</p><button onClick=${()=>setVer(null)}>Cerrar</button></div></div>`}
+ ${toast&&h`<div className="toast card y" role="status">${toast}</div>`}</div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
+</script></body></html>
